@@ -2,6 +2,12 @@ const baseUrl = import.meta.env.BASE_URL;
 
 function withBaseUrl(path) {
   const value = String(path);
+
+  // External product photos must keep their original URL.
+  if (/^(https?:)?\\/\\//i.test(value) || value.startsWith('data:') || value.startsWith('blob:')) {
+    return value;
+  }
+
   const normalizedPath = value.startsWith('/') ? value.slice(1) : value;
   return `${baseUrl}${normalizedPath}`;
 }
