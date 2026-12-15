@@ -1,0 +1,1 @@
+export async function getProducts(){const r=await fetch('/products.json');if(!r.ok)throw Error('Не удалось загрузить каталог');const d=await r.json();if(!Array.isArray(d))throw Error('Неверный формат каталога');return d}export async function getProductById(id){return(await getProducts()).find(p=>p.id===String(id))||null}
