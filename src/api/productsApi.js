@@ -3,8 +3,14 @@ const baseUrl = import.meta.env.BASE_URL;
 function withBaseUrl(path) {
   const value = String(path);
 
-  // External product photos must keep their original URL.
-  if (/^(https?:)?\\/\\//i.test(value) || value.startsWith('data:') || value.startsWith('blob:')) {
+  // Keep external product-photo URLs unchanged.
+  if (
+    value.startsWith('https://') ||
+    value.startsWith('http://') ||
+    value.startsWith('//') ||
+    value.startsWith('data:') ||
+    value.startsWith('blob:')
+  ) {
     return value;
   }
 
