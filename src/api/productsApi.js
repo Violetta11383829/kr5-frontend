@@ -1,7 +1,9 @@
 const baseUrl = import.meta.env.BASE_URL;
 
 function withBaseUrl(path) {
-  return `${baseUrl}${String(path).replace(/^\\/+/, '')}`;
+  const value = String(path);
+  const normalizedPath = value.startsWith('/') ? value.slice(1) : value;
+  return `${baseUrl}${normalizedPath}`;
 }
 
 export async function getProducts() {
